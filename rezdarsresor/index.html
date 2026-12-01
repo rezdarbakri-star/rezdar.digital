@@ -110,6 +110,16 @@ section{padding:clamp(4rem,9vw,7rem) 0}
 @media (max-width:400px){.top .login .login-text{display:none}.top-right{gap:.4rem !important}}
 @media (max-width:360px){.brand{font-size:.8rem !important}.top-right{gap:.3rem !important}.top .seats{padding:.34rem .55rem !important}}
 .top .btn{gap:0;white-space:pre}
+/* Mobil: bara logga, inloggning och boka i toppen; platserna flyttar ner till bilden */
+.seats.hero-seats{display:none}
+@media (max-width:640px){
+  .top .seats{display:none}
+  .top-right{gap:.6rem !important}
+  .top .login{width:2.5rem;height:2.5rem;justify-content:center;border-radius:50%;border:1px solid rgba(244,241,232,.35)}
+  .top .login .login-text{display:none}
+  .top .login svg{width:20px;height:20px}
+  .seats.hero-seats{display:inline-flex;margin-bottom:1rem}
+}
 .seats{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--display);font-weight:600;font-size:.92rem;padding:.42rem .9rem;border-radius:999px;background:rgba(14,24,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F4F1E8;border:1px solid rgba(227,165,74,.5);white-space:nowrap}
 .seats s{opacity:.55;text-decoration-color:#E3A54A;text-decoration-thickness:2px}
 .seats b{color:#E3A54A;font-weight:800}
@@ -305,6 +315,7 @@ footer nav{display:flex;gap:1.3rem}
   <section class="hero">
     <img class="hero-img" src="https://rezdar.com/rezdarsresor/bilder/bat-pa-floden-1000.webp" srcset="https://rezdar.com/rezdarsresor/bilder/bat-pa-floden-1000.webp 1000w, https://rezdar.com/rezdarsresor/bilder/bat-pa-floden-1600.webp 1600w" sizes="100vw" width="1000" height="1500" alt="Träbåt med blått tak på Rio Negro framför regnskogen" fetchpriority="high" decoding="async">
     <div class="wrap">
+      <span class="seats hero-seats"><span class="dot" aria-hidden="true"></span><s class="seats-total"></s> <b class="seats-left"></b><span class="seats-label"></span></span>
       <h1>Expedition Amazonas</h1>
       <p class="lead">Sju dagar i världens största regnskog. Vi bor vid Rio Negro, sover i hängmatta vid flodstranden och lär oss djungeln av guider med rötter i regnskogens urfolk. Filmaren Rezdar leder resan.</p>
       <dl class="facts">
