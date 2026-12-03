@@ -205,7 +205,7 @@ td small{display:block;color:var(--muted);font-weight:400}
 .more a{display:flex;justify-content:space-between;padding:.85rem 0;border-top:1px solid var(--line);font-family:var(--display);font-weight:600;color:var(--ink);text-decoration:none}
 .more .label{margin-bottom:.3rem}
 @media (max-width:860px){.more{display:flex}}
-.mobilehead{display:none;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--display);font-weight:800}
+.mobilehead{display:none;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--display);font-weight:800;margin-bottom:1.2rem}
 .mobilehead span:last-child{display:flex;gap:1rem}
 .mobilehead a,.mobilehead button{font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none;background:none;border:0;padding:0;font-family:var(--display);cursor:pointer}
 @media (max-width:860px){
@@ -231,7 +231,7 @@ td small{display:block;color:var(--muted);font-weight:400}
 </head>
 <body>
 
-<div class="loading" id="v-laddar">Laddar …</div>
+<div class="loading" id="v-laddar">Laddar …<p id="slow" hidden style="margin-top:1rem;font-size:.95rem">Tar det lång tid? <button type="button" class="linkbtn" data-logout>Logga ut och börja om</button></p></div>
 
 <!-- INLOGGNING -->
 <section class="login" id="v-logga-in" hidden>
@@ -273,7 +273,7 @@ td small{display:block;color:var(--muted);font-weight:400}
   <div class="panel">
     <span class="label">Ett steg kvar</span>
     <h2 style="font-size:1.7rem">Bekräfta din e-post</h2>
-    <p>Vi har skickat ett mejl till <b id="verify-to"></b>. Klicka på länken i mejlet och kom sedan tillbaka hit. Hittar du det inte, titta i skräpposten.</p>
+    <p>Vi har skickat ett mejl till <b id="verify-to"></b>. Klicka på länken i mejlet och sedan på knappen <b>Slutför verifieringen</b>. Kom sedan tillbaka hit och välj Jag har bekräftat. Hittar du det inte, titta i skräpposten.</p>
     <p class="note" id="verify-note" hidden></p>
     <div style="display:flex;flex-wrap:wrap;gap:.8rem">
       <button class="btn" type="button" id="verify-done">Jag har bekräftat</button>
@@ -309,9 +309,9 @@ td small{display:block;color:var(--muted);font-weight:400}
   </aside>
 
   <main>
+    <div class="mobilehead"><span>Rezdars Resor</span><span><a href="#admin" class="admin-only" hidden>Admin</a><button type="button" data-logout>Logga ut</button></span></div>
     <!-- Min resa -->
     <div class="view" id="v-min-resa" hidden>
-      <div class="mobilehead"><span>Rezdars Resor</span><span><a href="#admin" class="admin-only" hidden>Admin</a><button type="button" data-logout>Logga ut</button></span></div>
       <header>
         <span class="label">Hej <span class="fname">resenär</span></span>
         <h1>Min resa</h1>
@@ -459,7 +459,6 @@ td small{display:block;color:var(--muted);font-weight:400}
 
     <!-- Admin -->
     <div class="view" id="v-admin" hidden>
-      <div class="mobilehead"><span>Admin</span><span><a href="#min-resa">Till resenärsvyn</a></span></div>
       <header>
         <span class="label">Admin · Rezdar och Zoom Fotoresor</span>
         <h1>Gruppen inför avresa</h1>
@@ -581,6 +580,7 @@ views.forEach(v => {
 });
 
 const screens = ["v-laddar","v-logga-in","v-bekrafta","v-ingen-bokning","app"];
+setTimeout(() => { if (!$("v-laddar").hidden) $("slow").hidden = false; }, 8000);
 function show(id){ screens.forEach(s => $(s).hidden = s !== id); document.body.classList.toggle("inapp", id === "app"); if (id === "app") route(); }
 
 let isAdmin = false;
@@ -859,7 +859,7 @@ function setMode(m){
 }
 document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.getAttribute("data-mode"))));
 const authErr = {
-  "auth/invalid-credential":"Fel e-post eller lösenord.",
+  "auth/invalid-credential":"Fel e-post eller lösenord. Första gången? Välj Skapa konto. Minns du inte lösenordet? Välj Glömt lösenordet.",
   "auth/wrong-password":"Fel e-post eller lösenord.",
   "auth/user-not-found":"Fel e-post eller lösenord.",
   "auth/invalid-email":"Det ser inte ut som en e-postadress.",
@@ -883,7 +883,7 @@ $("authform").addEventListener("submit", async e => {
   } finally { btn.disabled = false; }
 });
 // Ladda om sidan vid utloggning så att inget av den förra användarens uppgifter ligger kvar.
-document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", async () => { stop(); await signOut(auth); location.replace(location.pathname); }));
+document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", async () => { try { stop(); await signOut(auth); } catch (e) {} finally { location.replace(location.pathname); } }));
 $("verify-done").addEventListener("click", async () => {
   await reload(auth.currentUser);
   if (auth.currentUser.emailVerified) { await auth.currentUser.getIdToken(true); enter(auth.currentUser); }
