@@ -178,6 +178,18 @@ nav.scrolled {
     linear-gradient(180deg, var(--black) 0%, var(--dark) 100%);
 }
 
+.hero-video {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 45%;
+}
+.hero-shade {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    linear-gradient(90deg, rgba(10,10,10,0.75) 0%, rgba(10,10,10,0.25) 55%, transparent 80%),
+    linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0.82) 30%, rgba(10,10,10,0.35) 65%, rgba(10,10,10,0.55) 100%);
+}
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero-shade { background-image: linear-gradient(0deg, var(--black) 0%, rgba(10,10,10,0.6) 100%), url('bilder/studiokallaren-poster-v3.jpg'); background-size: cover; background-position: center; } }
+
 .hero-grid {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
@@ -1000,7 +1012,7 @@ body:not(.utkast) .pending { display: none; }
 .how { padding: 120px 40px; background: var(--dark); }
 .how-header { max-width: 1200px; margin: 0 auto 48px; }
 
-.photos { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+.photos { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
 .photo-slot {
   aspect-ratio: 4 / 3;
   background: var(--carbon) center / cover no-repeat;
@@ -1060,6 +1072,8 @@ body:not(.utkast) .pending { display: none; }
 
 <section class="hero">
   <div class="hero-bg"></div>
+  <video class="hero-video" src="bilder/studiokallaren-loop-v4.mp4" poster="bilder/studiokallaren-poster-v3.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
     <div class="hero-tag">Bj&ouml;rkbacksv&auml;gen 9 &#8212; Tyres&ouml;</div>
@@ -1092,10 +1106,7 @@ body:not(.utkast) .pending { display: none; }
     <div class="section-tag">Lokalen</div>
     <h2 class="about-title">MER UTRYMME<br>FÖR DINA IDÉER</h2>
     <p class="about-text">
-      Studio Källaren är en 120 kvadratmeter stor källarlokal i Tyresö, byggd för videoproduktion och kreativt arbete.
-    </p>
-    <p class="about-text">
-      Tanken är enkel. Genom att dela på en större lokal kan fler få tillgång till ett eget arbetsutrymme till en rimlig månadskostnad. En plats där du kan filma, fotografera, redigera eller arbeta med dina egna projekt.
+      Så här kan det se ut när du har en egen plats att förverkliga dina idéer på. Studio Källaren är en 120 kvadratmeter stor källarlokal i Tyresö med fem rum, byggd för film, foto och kreativt arbete. Ett prisvärt alternativ till att skaffa en helt egen studio.
     </p>
   </div>
   <div class="about-right animate-in">
@@ -1114,7 +1125,6 @@ body:not(.utkast) .pending { display: none; }
     </div>
   </div>
   <div class="photos">
-    <div class="photo-slot has-img" style="background-image:url('bilder/arbetsrummet.jpg')"><span>Arbetsplatsen</span></div>
     <div class="photo-slot has-img" style="background-image:url('bilder/skrivbordet.jpg')"><span>Skrivbordet</span></div>
     <div class="photo-slot has-img" style="background-image:url('bilder/loungen.jpg')"><span>Loungen</span></div>
   </div>
