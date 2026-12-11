@@ -591,6 +591,12 @@ nav.scrolled {
   margin-bottom: 16px;
 }
 
+.pricing-title .mbr { display: none; }
+@media (max-width: 600px) {
+  .pricing-title { font-size: clamp(30px, 10.5vw, 44px); }
+  .pricing-title .mbr { display: inline; }
+}
+
 .pricing-sub {
   font-family: 'Space Mono', monospace;
   font-size: 12px;
@@ -1134,7 +1140,7 @@ body:not(.utkast) .pending { display: none; }
 <section class="pricing" id="pris">
   <div class="pricing-header">
     <div class="section-tag" style="justify-content:center;">Pris</div>
-    <h2 class="pricing-title">ETT ENKELT OCH PRISVÄRT UPPLÄGG</h2>
+    <h2 class="pricing-title">ETT ENKELT <br class="mbr"><span style="white-space:nowrap">OCH PRISVÄRT UPPLÄGG</span></h2>
     <p class="pricing-sub">Exklusive moms</p>
   </div>
   <div class="pricing-grid one">
@@ -1143,10 +1149,11 @@ body:not(.utkast) .pending { display: none; }
       <div class="price-amount"><span data-pris>5 500</span> <span>kr</span></div>
       <div class="price-per">Per m&aring;nad</div>
       <ul class="price-includes">
-        <li>Eget arbetsutrymme i studion</li>
-        <li>Tillgång till gemensamma ytor</li>
+        <li>Eget rum i studion</li>
+        <li>Tillgång till kreativa ytor</li>
+        <li>Tillgång till kök</li>
+        <li>Nära Tyresö centrum</li>
         <li>Månadsvis betalning</li>
-        <li>Tre månaders uppsägningstid</li>
       </ul>
       <a href="#kontakt" class="price-btn">Boka visning</a>
     </div>
