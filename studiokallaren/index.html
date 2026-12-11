@@ -1076,13 +1076,13 @@ body:not(.utkast) .pending { display: none; }
   <div class="hero-shade"></div>
   <div class="hero-grid"></div>
   <div class="hero-content">
-    <div class="hero-tag">Bj&ouml;rkbacksv&auml;gen 9 &#8212; Tyres&ouml;</div>
+    <div class="hero-tag"><span>Bj&ouml;rkbacksv&auml;gen&nbsp;9 &#8212; Tyres&ouml;</span></div>
     <h1 class="hero-title">
       STUDIO<br>
       <span class="outline">K&Auml;LL</span><span class="accent">AREN</span>
     </h1>
     <p class="hero-sub">
-      En prisvärd plats för dig som vill skapa, utveckla och förverkliga dina idéer utan kostnaden för en helt egen studio.
+      En prisvärd plats för dig som vill skapa, utveckla och förverkliga dina idéer. Studioutrymme för film, foto och kreativt arbete i Tyresö.
     </p>
     <div class="hero-stats">
       <div class="stat-item">
@@ -1180,7 +1180,7 @@ body:not(.utkast) .pending { display: none; }
 <section class="cta-section" id="kontakt">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center;">Boka visning</div>
-    <h2 class="cta-title">NYFIKEN PÅ<br><span class="accent">STUDIO KÄLLAREN?</span></h2>
+    <h2 class="cta-title">NYFIKEN<br><span class="accent">PÅ STUDIO KÄLLAREN?</span></h2>
     <p class="cta-sub">Fyll i formuläret så bokar vi en visning.</p>
 
     <form class="form-wrap" id="bokning" novalidate>
@@ -1215,7 +1215,7 @@ body:not(.utkast) .pending { display: none; }
     <div class="cta-details">
       <div class="cta-detail">
         <div class="cta-detail-label">Adress</div>
-        <div class="cta-detail-value"><a href="https://www.google.com/maps/search/?api=1&query=Bj%C3%B6rkbacksv%C3%A4gen+9%2C+Tyres%C3%B6" target="_blank" rel="noopener">Bj&ouml;rkbacksv&auml;gen 9, Tyres&ouml;</a></div>
+        <div class="cta-detail-value"><a href="https://www.google.com/maps/search/?api=1&query=Bj%C3%B6rkbacksv%C3%A4gen+9%2C+Tyres%C3%B6" target="_blank" rel="noopener">Bj&ouml;rkbacksv&auml;gen&nbsp;9, Tyres&ouml;</a></div>
       </div>
       <div class="cta-detail">
         <div class="cta-detail-label">Kontakt</div>
@@ -1228,7 +1228,7 @@ body:not(.utkast) .pending { display: none; }
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">STUDIO <span>K&Auml;LLAREN</span></div>
-    <div class="footer-text">Bj&ouml;rkbacksv&auml;gen 9, Tyres&ouml;. Alla priser anges exklusive moms.</div>
+    <div class="footer-text">Bj&ouml;rkbacksv&auml;gen&nbsp;9, Tyres&ouml;. Alla priser anges exklusive moms.</div>
   </div>
 </footer>
 
@@ -1333,5 +1333,47 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 });
 </script>
 
+<script>
+/* Radbrytning enligt copyregler: kort ord binds till nästa, tal till enhet, tankstreck till ordet efter, inget ensamt ord sist. */
+(function () {
+  function typografi(root) {
+    var NB = " ";
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentElement;
+      if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.tagName)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT; } });
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var t = node.textContent, prev;
+      t = t.replace(/ ([–—]) (\S)/g, " $1" + NB + "$2");
+      t = t.replace(/(\d) (?=\S)/g, "$1" + NB);
+      do { prev = t; t = t.replace(/(^|[\s ("“”])([A-Za-zÅÄÖåäöÉé]{1,3}) (?=[^\s–])/g, "$1$2" + NB); } while (t !== prev);
+      if (node.nextSibling && node.nextSibling.nodeType === 1) t = t.replace(/(^|[\s ])([A-Za-zÅÄÖåäöÉé]{1,3}) $/, "$1$2" + NB);
+      node.textContent = t;
+      if (/[–—] /.test(t) && !(node.parentElement.closest(".nw"))) {
+        var parts = t.split(/([–—] [^\s ]+)/), frag = document.createDocumentFragment();
+        parts.forEach(function (part) {
+          if (!part) return;
+          if (/^[–—] /.test(part)) { var sp = document.createElement("span"); sp.className = "nw"; sp.style.whiteSpace = "nowrap"; sp.textContent = part; frag.appendChild(sp); }
+          else frag.appendChild(document.createTextNode(part));
+        });
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+    root.querySelectorAll("p, li, h1, h2, h3, h4, summary, dd, figcaption, label, blockquote").forEach(function (el) {
+      if (el.querySelector("p, li")) return;
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), x, all = [];
+      while ((x = w.nextNode())) if (/\S/.test(x.textContent)) all.push(x);
+      for (var k = all.length - 1; k >= 0; k--) {
+        var t = all[k].textContent, body = t.replace(/[ \t\n\r]+$/, ""), i = body.search(/[\s ](?=[^\s ]*$)/);
+        if (k < all.length - 1 && /[ \t\n\r]$/.test(t)) { all[k].textContent = body + NB; break; }
+        if (i > 0) { if (body.charAt(i) !== NB) all[k].textContent = t.slice(0, i) + NB + t.slice(i + 1); break; }
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { typografi(document.body); }); else typografi(document.body);
+})();
+</script>
 </body>
 </html>
