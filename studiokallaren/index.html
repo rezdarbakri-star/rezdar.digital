@@ -31,7 +31,7 @@
   --warm: #ff6b35;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: #0a0a0a; }
 
 body {
   font-family: 'DM Sans', sans-serif;
@@ -64,15 +64,17 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: background 0.4s, backdrop-filter 0.4s;
+  background: #0a0a0a;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.4s;
 }
 
 nav.scrolled {
-  background: #0a0a0a;
-  border-bottom: 1px solid rgba(200, 255, 0, 0.1);
+  border-bottom-color: rgba(200, 255, 0, 0.1);
 }
 /* Täcker statusfältet i mobilen: i vissa iPhone-webbläsare börjar menyn under klockan
-   medan sidan scrollar förbi bakom den. Ytan ovanför menyn får menyns färg. */
+   medan sidan scrollar förbi bakom den. Ytan ovanför menyn får menyns färg. Menyn är alltid ogenomskinlig (12 dec):
+   Safari färgar statusfältet efter ett fast, heltäckande element högst upp. */
 nav::before {
   content: '';
   position: absolute;
@@ -80,11 +82,8 @@ nav::before {
   bottom: 100%;
   height: 120px;
   background: #0a0a0a;
-  opacity: 0;
-  transition: opacity 0.4s;
   pointer-events: none;
 }
-nav.scrolled::before { opacity: 1; }
 
 .nav-logo {
   font-family: 'Bebas Neue', sans-serif;
