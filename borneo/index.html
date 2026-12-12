@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<title>Borneo & Komodo med Rezdar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Borneo, orangutanger och Komodo. En resa med Rezdar. 6 platser. Kommer snart.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:title" content="Borneo &amp; Komodo med Rezdar">
+<meta property="og:description" content="Borneo, orangutanger och Komodo. 6 platser. Kommer snart.">
+<meta property="og:image" content="https://rezdar.com/borneo/bilder/sh-flodljus-1600.jpg">
+<meta name="theme-color" content="#1F3A2E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4EE; --surface:#FFFFFF; --ink:#16231C; --muted:#4A5A50;
+  --forest:#1F3A2E; --tea:#9A5B12; --tea-soft:#F3E3CB; --line:#D3DBD0;
+  --on-dark:#F4F1E8; --focus:#C77A1A;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body:Literata, Georgia, "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#101A15; --surface:#17241D; --ink:#E4EAE2; --muted:#A9B7AC;
+    --forest:#0B1410; --tea:#E3A54A; --tea-soft:#2C2416; --line:#2A3A31; --focus:#E3A54A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#101A15; --surface:#17241D; --ink:#E4EAE2; --muted:#A9B7AC;
+  --forest:#0B1410; --tea:#E3A54A; --tea-soft:#2C2416; --line:#2A3A31; --focus:#E3A54A;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800}
+h3{font-size:1.35rem;font-weight:700}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.prose{max-width:38rem}
+section{padding:clamp(4rem,9vw,7rem) 0}
+
+/* Topbar */
+.top{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .25s}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.brand{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--on-dark);text-decoration:none;letter-spacing:.01em}
+.top.solid{background:var(--forest);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--display);font-weight:700;font-size:1rem;padding:.8rem 1.4rem;border-radius:999px;border:0;background:#E3A54A;color:#1A1208;text-decoration:none;cursor:pointer}
+.btn:hover{background:#EDB765}
+.btn.small{padding:.55rem 1.05rem;font-size:.95rem}
+.top-right{display:flex;align-items:center;gap:.7rem}
+.top .btn{gap:0;white-space:pre}
+.seats{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--display);font-weight:600;font-size:.92rem;padding:.42rem .9rem;border-radius:999px;background:rgba(14,24,18,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#F4F1E8;border:1px solid rgba(227,165,74,.5);white-space:nowrap}
+.seats s{opacity:.55;text-decoration-color:#E3A54A;text-decoration-thickness:2px}
+.seats b{color:#E3A54A;font-weight:800}
+.seats .dot{width:.5rem;height:.5rem;border-radius:50%;background:#E3A54A;flex:none;animation:seatpulse 2.2s ease-out infinite}
+@keyframes seatpulse{0%{box-shadow:0 0 0 0 rgba(227,165,74,.65)}70%{box-shadow:0 0 0 9px rgba(227,165,74,0)}100%{box-shadow:0 0 0 0 rgba(227,165,74,0)}}
+@media (prefers-reduced-motion: reduce){.seats .dot{animation:none}}
+.seats.big{font-size:1.05rem;padding:.55rem 1.1rem;margin-top:.9rem}
+@media (max-width:420px){.top .wrap{width:calc(100% - 1.5rem)}.brand{font-size:.92rem !important}.top .seats .dot{display:none}}
+@media (max-width:520px){.top .lg{display:none}.brand{font-size:1rem}.top-right{gap:.45rem}.top .seats{padding:.38rem .7rem;font-size:.85rem}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--on-dark);
+  background:#1F3A2E;padding:0;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% center;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,16,12,.72) 0%,rgba(8,16,12,.35) 45%,rgba(8,16,12,0) 75%),linear-gradient(180deg,rgba(8,16,12,.5) 0%,rgba(8,16,12,0) 25%,rgba(8,16,12,.1) 50%,rgba(8,16,12,.85) 100%)}
+@media (max-width:720px){.hero::before{background:linear-gradient(180deg,rgba(8,16,12,.55) 0%,rgba(8,16,12,.5) 40%,rgba(8,16,12,.88) 100%)}}
+.hero .wrap{position:relative;z-index:2;padding:8rem 0 clamp(2.5rem,6vw,4.5rem)}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);font-weight:800;line-height:.92;letter-spacing:-.035em;max-width:10ch}
+.hero .lead{text-wrap:pretty;font-size:clamp(1.1rem,2vw,1.3rem);max-width:34rem;margin:1.4rem 0 2rem;color:#E9E6DC}
+.facts{display:grid;grid-template-columns:repeat(5,auto);gap:1.2rem 2.6rem;margin:0 0 2.2rem;padding:1.4rem 0 0;border-top:1px solid rgba(244,241,232,.3);width:fit-content;max-width:100%}
+.facts div{min-width:0}
+.facts dt{font-family:var(--display);font-size:.85rem;color:#CFC9B8}
+.facts dd{margin:0;font-family:var(--display);font-weight:700;font-size:1.15rem}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 1.6rem}
+.hero-price{font-family:var(--display);font-size:1rem;color:#E9E6DC}
+.hero-price strong{font-size:1.5rem;color:#fff}
+.fact-usp dd{color:#E3A54A}
+@media (min-width:1361px){.facts{gap:1.2rem 1.7rem}.facts dd{white-space:nowrap}}
+@media (max-width:1360px){.facts{grid-template-columns:repeat(3,auto)}}
+@media (max-width:720px){.facts{grid-template-columns:1fr 1fr}.fact-usp{grid-column:1 / -1}}
+
+/* Intro */
+.intro .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.intro h2{margin-bottom:1.6rem}
+.photo{margin:0}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px;background:var(--line)}
+.intro .photo img{aspect-ratio:4/5}
+@media (max-width:860px){.intro .wrap{grid-template-columns:1fr}.intro .photo img{aspect-ratio:4/3}}
+.band{margin-top:clamp(2rem,4vw,2.8rem)}
+.band img{aspect-ratio:16/7;object-position:center 75%}
+@media (max-width:760px){.band img{aspect-ratio:4/3}}
+.day-photo{margin:1.4rem 0 1.2rem;max-width:400px}
+.day-photo img{aspect-ratio:4/5;object-position:center 40%}
+.intro p:first-child::first-line{font-weight:600}
+
+/* Platser */
+.places{background:var(--forest);color:var(--on-dark)}
+.places h2{margin-bottom:2.5rem;max-width:22ch}
+.places .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+.places h3{font-size:1.6rem;margin-bottom:.8rem;color:#E3A54A}
+.places p{color:#DAD6CA}
+.wild-row{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:clamp(2rem,4vw,2.8rem);padding-top:clamp(1.4rem,3vw,1.8rem);border-top:1px solid rgba(244,241,232,.18)}
+.places .wild-label{font-family:var(--display);font-weight:700;color:#F4F1E8;margin:0}
+.wild{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.wild li{font-family:var(--display);font-size:.92rem;padding:.35rem .85rem;border-radius:999px;border:1px solid rgba(227,165,74,.5);color:#F4F1E8}
+@media (max-width:760px){.places .grid{grid-template-columns:1fr}}
+
+/* Program */
+.program h2{margin-bottom:.8rem}
+.program .note{max-width:38rem;color:var(--muted);margin-bottom:3rem}
+.days{list-style:none;margin:0;padding:0;position:relative}
+.days::before{content:"";position:absolute;left:2.35rem;top:.5rem;bottom:.5rem;width:3px;background:linear-gradient(var(--tea),var(--forest));border-radius:3px;opacity:.55}
+.day{display:grid;grid-template-columns:4.7rem 1fr;gap:1.6rem;padding-bottom:3rem;position:relative}
+.day:last-child{padding-bottom:0}
+.num{width:4.7rem;height:4.7rem;border-radius:50%;background:var(--paper);border:3px solid var(--tea);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--tea);position:relative;z-index:1}
+.day-body{max-width:40rem;padding-top:.35rem}
+.date{font-family:var(--display);font-size:.95rem;color:var(--muted);margin-bottom:.2rem}
+.day h3{font-size:1.6rem;margin-bottom:.8rem}
+.meals{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.meals li{font-family:var(--display);font-size:.85rem;font-weight:500;padding:.2rem .7rem;border-radius:999px;background:var(--tea-soft);color:var(--ink)}
+@media (max-width:560px){.day{grid-template-columns:3.2rem 1fr;gap:1rem}.num{width:3.2rem;height:3.2rem;font-size:1.35rem}.days::before{left:1.55rem}}
+
+/* Ingår */
+.incl{background:var(--surface);border-block:1px solid var(--line)}
+.incl .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(2rem,6vw,5rem);margin-top:2.5rem}
+.incl h3{margin-bottom:1rem}
+.incl ul{margin:0;padding:0;list-style:none}
+.incl li{padding:.65rem 0 .65rem 1.9rem;border-bottom:1px solid var(--line);position:relative}
+.incl li::before{content:"";position:absolute;left:.2rem;top:1.25rem;width:.75rem;height:.75rem;border-radius:50%;background:var(--tea)}
+.incl .extra li::before{background:transparent;border:2px solid var(--muted)}
+.hotel{margin-top:2.5rem;color:var(--muted);max-width:40rem}
+@media (max-width:760px){.incl .grid{grid-template-columns:1fr}}
+
+/* Rezdar */
+.guide .wrap{display:grid;grid-template-columns:auto 1fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+.guide .portrait{width:clamp(220px,32vw,380px);height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.guide .wrap.no-photo{grid-template-columns:1fr}
+.guide h2{margin-bottom:1.2rem}
+.social{display:flex;gap:1.4rem;font-family:var(--display);font-weight:700;margin-top:1.4rem}
+@media (max-width:700px){.guide .wrap{grid-template-columns:1fr}}
+
+/* Boka */
+.book{background:var(--forest);color:var(--on-dark)}
+.book .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.price{font-family:var(--display)}
+.price .amount{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:800;line-height:1;color:#E3A54A}
+.price small{display:block;font-size:1rem;color:#DAD6CA;margin-top:.4rem}
+form{background:var(--surface);color:var(--ink);border-radius:20px;padding:clamp(1.4rem,4vw,2.8rem)}
+fieldset{border:0;margin:0 0 2.2rem;padding:0}
+legend{font-family:var(--display);font-weight:800;font-size:1.35rem;margin-bottom:1.1rem;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.2rem}
+.row.three{grid-template-columns:1fr 1fr 1fr}
+@media (max-width:640px){.row,.row.three{grid-template-columns:1fr}}
+.f{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.f label,.label{font-family:var(--display);font-weight:600;font-size:.95rem}
+.req{color:var(--tea)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{
+  font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:.7rem .85rem;width:100%}
+textarea{min-height:7rem;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--tea);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--tea) 25%,transparent)}
+.participant{border:1.5px solid var(--line);border-radius:14px;padding:1.2rem 1.2rem .4rem;margin-bottom:1rem}
+.participant h4{font-family:var(--display);margin:0 0 .9rem;font-size:1.05rem}
+.check{display:flex;gap:.7rem;align-items:flex-start;margin-bottom:.7rem;font-size:1rem;cursor:pointer}
+.check input{width:1.2rem;height:1.2rem;margin-top:.3rem;accent-color:var(--tea);flex:none}
+.hint{font-size:.92rem;color:var(--muted)}
+.submit{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem}
+.status{margin-top:1.4rem;padding:1.1rem 1.3rem;border-radius:12px;background:var(--tea-soft);display:none}
+.status.show{display:block}
+.hp{position:absolute;left:-9999px}
+
+/* FAQ */
+.faq h2{margin-bottom:2rem}
+.faq details{border-bottom:1px solid var(--line);max-width:46rem}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--display);font-weight:700;font-size:1.2rem;padding:1.2rem 2.5rem 1.2rem 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.3rem;top:1rem;font-size:1.6rem;font-weight:500;color:var(--tea);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding-bottom:1.2rem;margin:0;color:var(--muted)}
+
+.legal{background:var(--surface);border-top:1px solid var(--line);padding:clamp(3rem,6vw,4.5rem) 0}
+.legal h2{font-size:1.5rem;margin-bottom:1rem}
+.legal p{max-width:46rem;color:var(--muted);font-size:1rem}
+.legal a{color:var(--tea);font-weight:600}
+footer{background:var(--forest);color:#CFC9B8;padding:2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom,0px));font-family:var(--display);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+footer nav{display:flex;gap:1.3rem}
+
+/* Utkast */
+.soon{font-family:var(--display);font-weight:600;font-style:normal;color:var(--tea);letter-spacing:.01em}
+.hero .soon,.book .soon{color:#E3A54A}
+.soon-block{font-family:var(--display);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;color:var(--tea);margin:.4rem 0 1.6rem}
+.book .soon-block,.hero .soon-block{color:#E3A54A}
+.animals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,1.6rem);max-width:860px}
+.animals .day-photo{max-width:none;margin:0}
+@media (max-width:560px){.animals{grid-template-columns:1fr}}
+.band{position:relative}.band .ph-tag{top:.8rem;right:.8rem}
+.day-photo img,.band img{height:auto}
+</style>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/">Rezdar</a>
+    <div class="top-right">
+      <span class="seats" aria-label="6 platser"><span class="dot" aria-hidden="true"></span><b>6</b><span class="seats-label"> platser</span></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="hero-img" src="bilder/sh-flodljus-1600.jpg" srcset="bilder/sh-flodljus-1000.jpg 1000w, bilder/sh-flodljus-1600.jpg 1600w, bilder/sh-flodljus-2400.jpg 2400w" sizes="100vw" width="1600" height="900" alt="En flod slingrar sig genom regnskogen i morgondis och motljus" fetchpriority="high" decoding="async" style="object-position:40% center">
+    <video class="hero-video" src="bilder/sh-loop.mp4" poster="bilder/sh-loop-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+    <div class="wrap">
+      <h1>Borneo &amp; Komodo</h1>
+      <p class="lead">Borneo. Orangutanger. Komodo.</p>
+      <dl class="facts">
+        <div><dt>Datum</dt><dd><span class="soon">Kommer snart</span></dd></div>
+        <div><dt>Grupp</dt><dd>6 platser</dd></div>
+        <div><dt>Pris</dt><dd><span class="soon">Kommer snart</span></dd></div>
+      </dl>
+      <p class="soon-block" style="margin-top:2rem">Kommer snart</p>
+    </div>
+  </section>
+
+  <section class="program">
+    <div class="wrap">
+      <h2>Orangutanger och komodovaraner</h2>
+      <p class="note">Orangutangerna på Borneo. Varanerna på Komodo.</p>
+      <div class="animals">
+        <figure class="photo day-photo"><img src="bilder/orangutang-fuhrmann-1000.jpg" srcset="bilder/orangutang-fuhrmann-1000.jpg 1000w, bilder/orangutang-fuhrmann-1600.jpg 1600w" sizes="400px" width="1600" height="1067" alt="En orangutanghona med sin unge på en gren i Tanjung Puting" loading="lazy" decoding="async" style="object-position:42% center"><figcaption style="display:block;margin-top:.45rem;font-size:.78rem;line-height:1.4;opacity:.75">Foto: Thomas Fuhrmann, <a href="https://commons.wikimedia.org/wiki/File:Bornean_orangutan_(Pongo_pygmaeus),_Tanjung_Putting_National_Park_01.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.sv" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Beskuren.</figcaption></figure>
+        <figure class="photo day-photo"><img src="bilder/varan-rinca-800.jpg" srcset="bilder/varan-rinca-800.jpg 800w, bilder/varan-rinca-1200.jpg 1200w" sizes="400px" width="1200" height="1631" alt="Två komodovaraner på torr mark på ön Rinca" loading="lazy" decoding="async" style="object-position:center 60%"><figcaption style="display:block;margin-top:.45rem;font-size:.78rem;line-height:1.4;opacity:.75">Foto: Markofjohnson, <a href="https://commons.wikimedia.org/wiki/File:Komodo_Dragons_in_the_wild_on_Rinca_island_Indonesia..jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC0.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide">
+    <div class="wrap" id="guideWrap">
+      <img class="portrait" src="bilder/rezdar-i-djungeln-1000.webp" width="1000" height="1500" alt="Rezdar ler mitt i regnskogen" loading="lazy" decoding="async" style="object-position:center 30%">
+      <div class="prose">
+        <h2>Res med Rezdar</h2>
+        <p>Rezdar är pionjär inom äventyr på YouTube. Genom att lämna studion för världens mest fientliga miljöer har han byggt en unik plattform som nått miljontals tittare. Han är den förste svenske YouTubern att genomföra och dokumentera storskaliga överlevnadsutmaningar: från Amazonas täta regnskog och Saharas brännande ökenhetta till en obebodd ö mitt i Stilla havet och isbjörnarnas Svalbard.</p>
+        <p>Häng med Rezdar till Borneo och Komodo och kliv in i äventyret så som du har sett det på YouTube.</p>
+        <nav class="social" aria-label="Rezdar i sociala medier">
+          <a href="https://www.youtube.com/@Rezdar1" rel="noopener" target="_blank">YouTube</a>
+          <a href="https://www.instagram.com/rezdar/" rel="noopener" target="_blank">Instagram</a>
+          <a href="https://www.tiktok.com/@rezdar" rel="noopener" target="_blank">TikTok</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="incl">
+    <div class="wrap">
+      <h2>Program, pris och bokning</h2>
+      <p class="soon-block">Kommer snart</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Rezdar © 2026</span>
+    <nav aria-label="Sociala medier">
+      <a href="https://www.youtube.com/@Rezdar1" rel="noopener" target="_blank">YouTube</a>
+      <a href="https://www.instagram.com/rezdar/" rel="noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@rezdar" rel="noopener" target="_blank">TikTok</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const topbar = document.getElementById("top");
+const onScroll = () => topbar.classList.toggle("solid", window.scrollY > window.innerHeight * 0.6);
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+</script>
+</html>
