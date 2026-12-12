@@ -210,7 +210,8 @@ footer nav{display:flex;gap:1.3rem}
 .band{position:relative}.band .ph-tag{top:.8rem;right:.8rem}
 .day-photo img,.band img{height:auto}
 .gallery h2{margin-bottom:1.6rem}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,2vw,1.2rem)}.gal figure{margin:0}.gal img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block}.gal figcaption{margin-top:.45rem;font-size:.78rem;line-height:1.4;opacity:.75}@media (max-width:1160px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:700px){.gal{grid-template-columns:1fr}}
-.credits{display:block;margin-top:1rem;font-size:.72rem;line-height:1.5;opacity:.6}.credits a{color:inherit}
+footer .wrap.credits{display:block;height:auto;margin-top:1rem;font-size:.72rem;line-height:1.5;opacity:.6}.credits a{color:inherit}
+.story{padding-bottom:clamp(2rem,5vw,4rem)}.story .place{font-family:var(--display);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tea);margin:clamp(2.5rem,6vw,4.5rem) 0 1rem}.story .place:first-child{margin-top:0}.story .row{display:grid;gap:clamp(.6rem,1.6vw,1rem);margin-bottom:clamp(.6rem,1.6vw,1rem)}.story .full{grid-template-columns:1fr}.story .two{grid-template-columns:1fr 1fr}.story .pair{grid-template-columns:3fr 2fr}.story figure{margin:0;min-width:0}.story img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}.story .full img{aspect-ratio:16/9;height:auto}.story .two img{aspect-ratio:3/2;height:auto}.story .pair img{height:min(448px,40vw)}@media (max-width:700px){.story .two,.story .pair{grid-template-columns:1fr}.story .pair img{height:auto;aspect-ratio:4/3}.story .pair figure:last-child img{aspect-ratio:4/5}}.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin:2rem 0 0;border-top:1px solid var(--line)}.plan div{padding:1.1rem 1.2rem 1.1rem 0;border-bottom:1px solid var(--line)}.plan dt{font-family:var(--display);font-size:.85rem;color:var(--muted)}.plan dd{margin:.3rem 0 0;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--tea)}
 </style>
 
 <header class="top" id="top">
@@ -238,28 +239,28 @@ footer nav{display:flex;gap:1.3rem}
     </div>
   </section>
 
-  <section class="gallery">
+  <section class="story">
     <div class="wrap">
-      <h2>Indonesien</h2>
-      <div class="gal">
-        <figure><img src="bilder/gal-padar-morgon-800.jpg" srcset="bilder/gal-padar-morgon-800.jpg 800w, bilder/gal-padar-morgon-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="Morgonljus över bergsryggarna på Padar" loading="lazy" decoding="async"></figure>
-        <figure><img src="bilder/gal-flodslinga-800.jpg" srcset="bilder/gal-flodslinga-800.jpg 800w, bilder/gal-flodslinga-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="En flod slingrar sig genom regnskogen, sedd från luften" loading="lazy" decoding="async"></figure>
-        <figure><img src="bilder/gal-kumai-800.jpg" srcset="bilder/gal-kumai-800.jpg 800w, bilder/gal-kumai-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="Soluppgång över Kumaifloden med en husbåt vid stranden" loading="lazy" decoding="async"></figure>
-        <figure><img src="bilder/gal-rev-800.jpg" srcset="bilder/gal-rev-800.jpg 800w, bilder/gal-rev-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="Vit sandbank och korallrev vid en djungelklädd ö, rakt ovanifrån" loading="lazy" decoding="async"></figure>
-        <figure><img src="bilder/gal-padar-gryning-800.jpg" srcset="bilder/gal-padar-gryning-800.jpg 800w, bilder/gal-padar-gryning-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="Gryning över Padar med mörka berg och båtar i viken" loading="lazy" decoding="async"></figure>
-        <figure><img src="bilder/gal-o-gryning-800.jpg" srcset="bilder/gal-o-gryning-800.jpg 800w, bilder/gal-o-gryning-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 370px" width="1200" height="800" alt="Kalkstensö i gryningsljus" loading="lazy" decoding="async"></figure>
-      </div>
+      <p class="place">Borneo</p>
+      <div class="row full"><figure><img src="bilder/gal-kumai-800.jpg" srcset="bilder/gal-kumai-800.jpg 800w, bilder/gal-kumai-1200.jpg 1200w" sizes="(max-width:1160px) 100vw, 1120px" width="1200" height="800" alt="Soluppgång över Kumaifloden med en husbåt vid stranden" loading="lazy" decoding="async"></figure></div>
+      <div class="row pair"><figure><img src="bilder/gal-flodslinga-800.jpg" srcset="bilder/gal-flodslinga-800.jpg 800w, bilder/gal-flodslinga-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 60vw, 670px" width="1200" height="800" alt="En flod slingrar sig genom regnskogen, sedd från luften" loading="lazy" decoding="async"></figure><figure><img src="bilder/orangutang-kalimantan-800.jpg" srcset="bilder/orangutang-kalimantan-800.jpg 800w, bilder/orangutang-kalimantan-1280.jpg 1280w" sizes="(max-width:700px) 100vw, (max-width:1160px) 40vw, 450px" width="1280" height="1600" alt="Närbild på en stor orangutanghane med breda kindvalkar" loading="lazy" decoding="async"></figure></div>
+      <p class="place">Komodo</p>
+      <div class="row full"><figure><img src="bilder/gal-padar-morgon-800.jpg" srcset="bilder/gal-padar-morgon-800.jpg 800w, bilder/gal-padar-morgon-1200.jpg 1200w" sizes="(max-width:1160px) 100vw, 1120px" width="1200" height="800" alt="Morgonljus över bergsryggarna på Padar" loading="lazy" decoding="async"></figure></div>
+      <div class="row two"><figure><img src="bilder/gal-rev-800.jpg" srcset="bilder/gal-rev-800.jpg 800w, bilder/gal-rev-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 560px" width="1200" height="800" alt="Vit sandbank och korallrev vid en djungelklädd ö, rakt ovanifrån" loading="lazy" decoding="async"></figure><figure><img src="bilder/gal-o-gryning-800.jpg" srcset="bilder/gal-o-gryning-800.jpg 800w, bilder/gal-o-gryning-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 50vw, 560px" width="1200" height="800" alt="Kalkstensö i gryningsljus" loading="lazy" decoding="async"></figure></div>
+      <div class="row pair"><figure><img src="bilder/gal-padar-gryning-800.jpg" srcset="bilder/gal-padar-gryning-800.jpg 800w, bilder/gal-padar-gryning-1200.jpg 1200w" sizes="(max-width:700px) 100vw, (max-width:1160px) 60vw, 670px" width="1200" height="800" alt="Gryning över Padar med mörka berg och båtar i viken" loading="lazy" decoding="async"></figure><figure><img src="bilder/varan-komodo-800.jpg" srcset="bilder/varan-komodo-800.jpg 800w, bilder/varan-komodo-1280.jpg 1280w" sizes="(max-width:700px) 100vw, (max-width:1160px) 40vw, 450px" width="1280" height="1600" alt="En komodovaran med kluven tunga ute går fram ur skuggan" loading="lazy" decoding="async"></figure></div>
     </div>
   </section>
 
-  <section class="program">
+  <section class="incl" id="program">
     <div class="wrap">
-      <h2>Orangutanger och komodovaraner</h2>
-      <p class="note">Orangutangerna på Borneo. Varanerna på Komodo.</p>
-      <div class="animals">
-        <figure class="photo day-photo"><img src="bilder/orangutang-kalimantan-800.jpg" srcset="bilder/orangutang-kalimantan-800.jpg 800w, bilder/orangutang-kalimantan-1280.jpg 1280w" sizes="(max-width:560px) 100vw, 430px" width="1280" height="1600" alt="Närbild på en stor orangutanghane med breda kindvalkar" loading="lazy" decoding="async" style="object-position:center"></figure>
-        <figure class="photo day-photo"><img src="bilder/varan-komodo-800.jpg" srcset="bilder/varan-komodo-800.jpg 800w, bilder/varan-komodo-1280.jpg 1280w" sizes="(max-width:560px) 100vw, 430px" width="1280" height="1600" alt="En komodovaran med kluven tunga ute går fram ur skuggan" loading="lazy" decoding="async" style="object-position:center"></figure>
-      </div>
+      <h2>Programmet</h2>
+      <dl class="plan">
+        <div><dt>Antal dagar</dt><dd>Kommer snart</dd></div>
+        <div><dt>Dag för dag</dt><dd>Kommer snart</dd></div>
+        <div><dt>Boende</dt><dd>Kommer snart</dd></div>
+        <div><dt>Det här ingår</dt><dd>Kommer snart</dd></div>
+        <div><dt>Pris och bokning</dt><dd>Kommer snart</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -279,12 +280,7 @@ footer nav{display:flex;gap:1.3rem}
     </div>
   </section>
 
-  <section class="incl">
-    <div class="wrap">
-      <h2>Program, pris och bokning</h2>
-      <p class="soon-block">Kommer snart</p>
-    </div>
-  </section>
+  
 </main>
 
 <footer>
