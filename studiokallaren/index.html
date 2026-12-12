@@ -1096,8 +1096,8 @@ body:not(.utkast) .pending { display: none; }
         <div class="stat-label">Studioyta</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number"><span data-pris>5 500</span> kr</div>
-        <div class="stat-label">Per månad</div>
+        <div class="stat-number">Offert</div>
+        <div class="stat-label">Efter behov</div>
       </div>
       <div class="stat-item">
         <div class="stat-number">5</div>
@@ -1141,13 +1141,13 @@ body:not(.utkast) .pending { display: none; }
   <div class="pricing-header">
     <div class="section-tag" style="justify-content:center;">Pris</div>
     <h2 class="pricing-title">ETT ENKELT <br class="mbr"><span style="white-space:nowrap">OCH PRISVÄRT UPPLÄGG</span></h2>
-    <p class="pricing-sub">Exklusive moms</p>
+    <p class="pricing-sub">Pris efter offert</p>
   </div>
   <div class="pricing-grid one">
     <div class="price-card featured animate-in">
       <div class="price-type">Studiopaket</div>
-      <div class="price-amount"><span data-pris>5 500</span> <span>kr</span></div>
-      <div class="price-per">Per m&aring;nad</div>
+      <div class="price-amount">Offert</div>
+      <div class="price-per">Utifr&aring;n vad du beh&ouml;ver</div>
       <ul class="price-includes">
         <li>Eget rum i studion</li>
         <li>Tillgång till kreativa ytor</li>
@@ -1155,7 +1155,7 @@ body:not(.utkast) .pending { display: none; }
         <li>Nära Tyresö centrum</li>
         <li>Månadsvis betalning</li>
       </ul>
-      <a href="#kontakt" class="price-btn">Boka visning</a>
+      <a href="#kontakt" class="price-btn">Beg&auml;r offert</a>
     </div>
   </div>
 </section>
@@ -1235,7 +1235,7 @@ body:not(.utkast) .pending { display: none; }
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">STUDIO <span>K&Auml;LLAREN</span></div>
-    <div class="footer-text">Bj&ouml;rkbacksv&auml;gen&nbsp;9, Tyres&ouml;. Alla priser anges exklusive moms.</div>
+    <div class="footer-text">Bj&ouml;rkbacksv&auml;gen&nbsp;9, Tyres&ouml;. Pris&nbsp;efter&nbsp;offert.</div>
   </div>
 </footer>
 
@@ -1245,7 +1245,7 @@ body:not(.utkast) .pending { display: none; }
    null = visas inte på sidan.
    ====================================================================== */
 const KONTAKT = {
-  pris: '5 500',   // kr/mån per plats exkl. moms. Rezdars besked i chatten 11 dec 2026: "Sätt 5500kr" (ersätter 3 000 från 9 dec).
+  pris: '',   // Används inte: priset ersatt med offert 11 dec 2026 på Rezdars besked. Tidigare: kr/mån per plats exkl. moms. Rezdars besked i chatten 11 dec 2026: "Sätt 5500kr" (ersätter 3 000 från 9 dec).
   // Mottagaradressen står i STUDIOKALLAREN-BESLUT.md, ALDRIG i sidan (Rezdars besked 10 dec 2026).
   // Samma system som Rezdars Resor: FormSubmit med alias. Aliaset är slumpsträngen ur
   // FormSubmits aktiveringsmejl och avslöjar inte adressen. Tomt = utkast, inget skickas.
