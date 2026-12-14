@@ -31,13 +31,19 @@
   --warm: #ff6b35;
 }
 
-html { scroll-behavior: smooth; background: #0a0a0a; }
+/* Sidan scrollar i body, inte i dokumentet (13 dec): då glider inget innehåll in bakom
+   iPhonens statusfält när man scrollar. Ytan där visar bara html-bakgrunden. */
+html { height: 100%; overflow: hidden; background: #0a0a0a; }
 
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--black);
   color: var(--light);
   overflow-x: hidden;
+  overflow-y: auto;
+  height: 100%;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1428,7 +1434,7 @@ form.addEventListener('submit', async e => {
 });
 
 const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
+document.body.addEventListener('scroll', () => { nav.classList.toggle('scrolled', document.body.scrollTop > 60); }, { passive: true });
 function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('active'); }
 
 const observer = new IntersectionObserver((entries) => {
