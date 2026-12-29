@@ -916,6 +916,7 @@ form.addEventListener("submit", async e => {
     const n = parseInt(v("Antal personer")) || 1;
     data.append("_subject", "Bokning Expedition Amazonas: " + v("Förnamn") + " " + v("Efternamn"));
     data.append("_replyto", v("E-post"));
+    data.append("_cc", "rezdar.bakri@gmail.com");
     data.append("_template", "table");
     data.append("_captcha", "false");
     data.append("_blacklist", "1 Main Street,Main Street,123 Main,John Doe,Jane Doe,Richard Hale,test@test,@example.com,[url=,[/url],<a href,bitcoin,crypto,SEO services");
